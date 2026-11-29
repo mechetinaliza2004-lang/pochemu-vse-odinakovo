@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Упорядоченный хаос · лендинг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@800&family=Roboto+Mono:wght@500&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"><style>
+
+:root{color-scheme:light;--bg:#E4E4E4;--paper:#ECECEA;--ink:#232723;--mute:#5A605A;--line:#A9ADA9;--g:#3DBE3A;--dg:#1E8A1C;--red:#E2552D;
+ --gut:64px;--max:1600px;--h1:clamp(52px,6.6vw,128px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);background-image:linear-gradient(#D8DAD8 1px,transparent 1px),linear-gradient(90deg,#D8DAD8 1px,transparent 1px);
+ background-size:40px 40px;color:var(--ink);font:400 19px/1.5 Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(var(--max),100% - 2*var(--gut));margin:0 auto}
+.cond{font-family:'Roboto Condensed',Arial Narrow,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.004em}
+.mono{font:500 13px/1.4 'Roboto Mono',monospace;letter-spacing:.09em;text-transform:uppercase}
+.lab{display:inline-block;color:var(--dg);border-bottom:1.5px solid var(--g);padding-bottom:7px;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 30px;background:var(--ink);color:var(--bg);text-decoration:none;font:800 19px/1 'Roboto Condensed';text-transform:uppercase;letter-spacing:.03em;border:0}
+.btn.g{background:var(--g);color:#0E2A0E}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ast{color:var(--g)}
+.short{display:none}
+/* header */
+header{position:sticky;top:0;z-index:5;background:rgba(228,228,228,.94);border-bottom:1.5px solid var(--ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{font-size:24px;text-decoration:none}
+nav{display:flex;gap:34px;align-items:center}
+nav a{text-decoration:none;font:500 13px/1 'Roboto Mono';letter-spacing:.09em;text-transform:uppercase}
+nav .btn{height:46px;padding:0 20px;font-size:16px}
+/* sections */
+section{border-bottom:1.5px solid var(--ink);padding:120px 0}
+h2{font:800 clamp(40px,4.4vw,84px)/.95 'Roboto Condensed';text-transform:uppercase;letter-spacing:.004em;max-width:1150px}
+.lead{font-size:22px;line-height:1.5;max-width:760px;margin-top:28px;color:var(--ink)}
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 76px);padding:0;display:flex;align-items:stretch}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;padding:72px 0 64px}
+.hv{display:none}
+body.va .hv.a,body.vb .hv.b,body.vc .hv.c{display:flex}
+.h1{font:800 var(--h1)/.9 'Roboto Condensed';text-transform:uppercase;letter-spacing:.002em}
+.swap{position:relative;display:inline-block}
+.swap s{text-decoration:line-through;text-decoration-color:var(--g);text-decoration-thickness:.08em}
+.swap i{position:absolute;left:.02em;top:-.5em;font-style:normal;font-size:.42em;color:var(--dg)}
+.hero-sub{font-size:24px;line-height:1.45;max-width:720px;margin-top:40px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:44px}
+.bigast{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font:800 clamp(300px,34vw,660px)/1 'Roboto Condensed';color:var(--g);pointer-events:none}
+.hv.a .h1{max-width:74%;line-height:1.06}
+.nw{white-space:nowrap}
+.hv .lab{align-self:flex-start}
+body.vc .bigast{display:none}
+.hero-note{margin-top:38px;color:var(--mute)}
+/* variant b */
+.hv.b{display:none;flex-direction:column}
+.hv.b .h1{font-size:clamp(48px,5.6vw,112px);max-width:1250px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink);margin-top:56px;max-width:1320px}
+.steps3>div{padding:22px 24px 0 0}
+.steps3>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.steps3 b{display:block;font:800 22px/1.1 'Roboto Condensed';text-transform:uppercase;margin:8px 0 6px}
+.steps3 p{font-size:18px;color:var(--mute)}
+/* variant c */
+.hv.c{display:none;align-items:center;gap:6%}
+.hv.c .txt{flex:1 1 52%}
+.hv.c .h1{font-size:clamp(48px,5.2vw,104px)}
+.hv.c .card{flex:1 1 42%}
+/* analysis card */
+.card{background:var(--paper);border:1.5px solid var(--ink);display:grid;grid-template-columns:1fr 1fr}
+.card .img{border-right:1.5px solid var(--ink);padding:22px;display:flex;align-items:center;justify-content:center;background:#F2EFE8}
+.card .img svg{width:100%;height:auto;display:block}
+.card .layers{display:flex;flex-direction:column}
+.card .layer{padding:18px 20px;border-bottom:1px solid var(--line)}
+.card .layer:last-child{border-bottom:0}
+.card .layer .mono{color:var(--dg);margin-bottom:6px}
+.card .layer p{font-size:16px;line-height:1.42}
+.card .cap{grid-column:1/3;border-top:1.5px solid var(--ink);padding:10px 20px;color:var(--mute)}
+/* problem */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink);margin-top:64px}
+.quotes>figure{padding:26px 28px 0 0}
+.quotes>figure+figure{padding-left:28px;border-left:1px solid var(--line)}
+.quotes blockquote{font:italic 400 22px/1.45 Roboto;border-left:2px solid var(--g);padding-left:18px}
+.quotes figcaption{margin-top:16px;color:var(--mute)}
+.src{margin-top:34px;color:var(--mute)}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1.5px solid var(--ink)}
+.how>div{padding:30px 32px 0 0}
+.how>div+div{padding-left:32px;border-left:1px solid var(--line)}
+.num{font:800 110px/1 'Roboto Condensed';color:var(--g)}
+.how h3{font:800 32px/1 'Roboto Condensed';text-transform:uppercase;margin:18px 0 12px}
+.how p{color:var(--ink);max-width:420px}
+/* example */
+.ex{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;margin-top:64px}
+.ex .card{grid-template-columns:1fr}
+.ex .card .img{border-right:0;border-bottom:1.5px solid var(--ink);padding:40px}
+.ex .card .img svg{max-width:420px}
+.book{border-top:1.5px solid var(--ink)}
+.book>div{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.book .mono{color:var(--dg);padding-top:5px}
+.book p{font-size:20px}
+.book .note{color:var(--mute);font-size:16px;margin-top:8px}
+/* benefits */
+.ben{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1.5px solid var(--ink)}
+.ben>div{padding:28px 26px 0 0}
+.ben>div+div{padding-left:26px;border-left:1px solid var(--line)}
+.ben h3{font:800 26px/1.05 'Roboto Condensed';text-transform:uppercase;margin:14px 0 10px}
+.ben p{font-size:18px;color:var(--mute)}
+/* compare */
+table{width:100%;border-collapse:collapse;margin-top:64px;font-size:20px}
+th,td{border-bottom:1px solid var(--line);padding:20px 16px;text-align:left;vertical-align:top}
+thead th{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);font:800 22px/1.1 'Roboto Condensed';text-transform:uppercase}
+td.y,td.n,td.p{font:800 26px/1 'Roboto Condensed';text-align:center;width:16%}
+th.c{text-align:center}
+td.y{color:var(--dg)} td.n{color:#9A9E9A} td.p{color:var(--mute);font-size:18px}
+.us{background:rgba(61,190,58,.15)}
+/* who */
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:0;margin-top:64px;border-top:1.5px solid var(--ink)}
+.who>div{padding:30px 32px 0 0}
+.who>div+div{padding-left:32px;border-left:1px solid var(--line)}
+.who h3{font:800 34px/1 'Roboto Condensed';text-transform:uppercase;margin:16px 0 14px}
+.who ul{list-style:none}
+.who li{padding:10px 0;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;background:var(--g);color:#0E2A0E;font:500 12px/1 'Roboto Mono';letter-spacing:.08em;text-transform:uppercase;padding:6px 8px 5px}
+.tag.off{background:#BEC2BE;color:var(--ink)}
+/* faq */
+.faq{margin-top:64px;border-top:1.5px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line);padding:26px 0}
+.faq summary{list-style:none;cursor:pointer;font:800 28px/1.1 'Roboto Condensed';text-transform:uppercase;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--g);font-size:36px;line-height:.8}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:14px;max-width:860px;font-size:20px}
+/* about */
+.about{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1.5px solid var(--ink)}
+.about>a{display:block;padding:28px 28px 0 0;text-decoration:none}
+.about>a+a{padding-left:28px;border-left:1px solid var(--line)}
+.about h3{font:800 28px/1.05 'Roboto Condensed';text-transform:uppercase;margin:14px 0 10px}
+.about p{font-size:18px;color:var(--mute)}
+.about .go{margin-top:16px;color:var(--dg)}
+/* final */
+.final{background:var(--ink);color:var(--bg);border-bottom:0}
+.final h2{color:var(--bg)}
+.final .lab{color:var(--g)}
+.form{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;margin-top:56px;max-width:1300px}
+.form label{display:block}
+.form span{display:block;margin-bottom:10px;color:#BFC3BF}
+.form input,.form select{width:100%;height:60px;background:transparent;border:0;border-bottom:1.5px solid var(--bg);color:var(--bg);font:400 20px Roboto;padding:0 2px;border-radius:0;-webkit-appearance:none}
+.form .btn{align-self:end}
+.fine{margin-top:22px;color:#9A9E9A;font-size:16px}
+footer{background:var(--ink);color:#9A9E9A;border-top:1px solid #444a44}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;padding:30px 0;flex-wrap:wrap}
+/* breakpoints */
+@media (max-width:1440px){:root{--gut:56px} section{padding:104px 0} .hero-sub{font-size:22px}}
+@media (max-width:1280px){:root{--gut:48px} section{padding:96px 0} nav{gap:24px} .ben{grid-template-columns:repeat(2,1fr)} .ben>div:nth-child(3){padding-left:0;border-left:0} .ben>div:nth-child(n+3){margin-top:30px;border-top:1px solid var(--line)}}
+@media (max-width:1024px){:root{--gut:40px;--h1:clamp(52px,9.6vw,92px)} nav a:not(.btn){display:none} section{padding:84px 0}
+ .hv.a .h1{max-width:100%} .bigast{font-size:420px;right:-12vw;top:auto;bottom:-140px;transform:none;opacity:.95}
+ .quotes,.how,.about{grid-template-columns:1fr} .quotes>figure+figure,.how>div+div,.about>a+a{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:26px}
+ .ex{grid-template-columns:1fr} .who{grid-template-columns:1fr} .who>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:26px}
+ .form{grid-template-columns:1fr} .hv.c{flex-direction:column;align-items:stretch;gap:44px} .steps3{grid-template-columns:1fr} .steps3>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:18px}
+ table{font-size:17px} th,td{padding:16px 10px}}
+@media (max-width:600px){:root{--gut:20px;--h1:clamp(40px,11.4vw,52px)} body{font-size:17px} header .wrap{height:62px} .logo{font-size:17px;white-space:nowrap} nav .btn{height:40px;padding:0 14px;font-size:14px} .full{display:none} .short{display:inline}
+ section{padding:64px 0} .hero .wrap{padding:44px 0 48px} .hero-sub{font-size:19px;margin-top:28px} .hero-cta{margin-top:30px} .btn{height:54px;font-size:17px;padding:0 22px}
+ .bigast{font-size:300px;bottom:-110px;right:-80px} .lead{font-size:19px} .quotes blockquote{font-size:19px} .num{font-size:80px} .how h3{font-size:28px}
+ .ben{grid-template-columns:1fr} .ben>div{padding-left:0!important;border-left:0!important} .ben>div+div{margin-top:24px;border-top:1px solid var(--line)}
+ .book>div{grid-template-columns:1fr;gap:6px} .book p{font-size:18px} .ex .card .img{padding:24px}
+ table{font-size:15px} thead th{font-size:15px} td.y,td.n,td.p{font-size:20px} th,td{padding:12px 6px}
+ .faq summary{font-size:22px} .faq p{font-size:17px} .card{grid-template-columns:1fr} .card .img{border-right:0;border-bottom:1.5px solid var(--ink)} .card .cap{grid-column:1}}
+</style>
+</head>
+<body class="vb">
+<header><div class="wrap">
+ <a class="logo cond" href="#top">Упорядоченный хаос<span class="ast">*</span></a>
+ <nav><a href="#how">Как работает</a><a href="#example">Пример</a><a href="#faq">Вопросы</a><a class="btn" href="#signup"><span class="full">Записаться на тест</span><span class="short">На тест</span></a></nav>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+ <!-- Вариант A: манифест -->
+ <div class="hv a" style="flex-direction:column">
+  <p class="mono lab">Тренажёр разбора референсов для студентов-дизайнеров</p>
+  <h1 class="h1">Не собирайте референсы. <span class="nw"><span class="swap"><s>Со</s><i>Раз</i></span>бирайте</span> их.</h1>
+  <p class="hero-sub">Подборка референсов под твою задачу и разбор каждого в три слоя: факт, интерпретация, оценка. Чтобы брать идею, а не форму.</p>
+  <div class="hero-cta"><a class="btn g" href="#signup">Записаться на тест</a><a class="btn ghost" href="#example">Пример разбора</a></div>
+ </div>
+ <!-- Вариант B: боль и польза -->
+ <div class="hv b">
+  <p class="mono lab">Тренажёр для студентов-дизайнеров</p>
+  <h1 class="h1">Референс под твою задачу, а не двадцать одинаковых картинок</h1>
+  <div class="steps3">
+   <div><span class="mono" style="color:var(--dg)">01</span><b>Опиши задачу</b><p>Первый экран лендинга, афиша, логотип</p></div>
+   <div><span class="mono" style="color:var(--dg)">02</span><b>Получи подборку</b><p>3–5 референсов именно под неё</p></div>
+   <div><span class="mono" style="color:var(--dg)">03</span><b>Разбери</b><p>Факт, интерпретация, оценка: что берёшь себе</p></div>
+  </div>
+  <div class="hero-cta"><a class="btn g" href="#signup">Записаться на тест</a><a class="btn ghost" href="#how">Как это работает</a></div>
+ </div>
+ <!-- Вариант C: демо разбора -->
+ <div class="hv c">
+  <div class="txt">
+   <p class="mono lab">Тренажёр разбора референсов</p>
+   <h1 class="h1">Пойми, почему референс работает, и сделай своё</h1>
+   <p class="hero-sub">Три слоя разбора вместо доски из тысячи пинов.</p>
+   <div class="hero-cta"><a class="btn g" href="#signup">Записаться на тест</a></div>
+  </div>
+  <div class="card">
+   <div class="img"><svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Учебный плакат: оранжевый круг и надпись Звук">
+<rect width="300" height="420" fill="#F2EFE8"/>
+<circle cx="188" cy="168" r="112" fill="#E2552D"/>
+<line x1="24" y1="300" x2="276" y2="300" stroke="#232723" stroke-width="1.2"/>
+<text x="22" y="356" font-family="Roboto Condensed" font-weight="800" font-size="62" fill="#232723" letter-spacing="1">ЗВУК</text>
+<text x="24" y="384" font-family="Roboto Mono" font-weight="500" font-size="11" fill="#232723" letter-spacing="1.4">06.12 · 19:00 · ДОМ КУЛЬТУРЫ</text>
+<text x="24" y="40" font-family="Roboto Mono" font-weight="500" font-size="10" fill="#232723" letter-spacing="1.4">КОНЦЕРТ ЭЛЕКТРОННОЙ МУЗЫКИ</text>
+<line x1="24" y1="52" x2="96" y2="52" stroke="#232723" stroke-width="1.2"/>
+</svg></div>
+   <div class="layers">
+    <div class="layer"><p class="mono">Факт</p><p>Один круг на треть листа, две краски, узкий гротеск по левому краю.</p></div>
+    <div class="layer"><p class="mono">Интерпретация</p><p>Приём швейцарского плаката 1950–60-х: геометрия вместо иллюстрации, афишу читают издалека.</p></div>
+    <div class="layer"><p class="mono">Оценка</p><p>Беру принцип: одна крупная фигура держит композицию.</p></div>
+   </div>
+   <p class="cap mono">Пример разбора · учебный плакат</p>
+  </div>
+ </div>
+ <div class="bigast" aria-hidden="true">*</div>
+</div></section>
+
+<section id="problem"><div class="wrap">
+ <p class="mono lab">Проблема</p>
+ <h2>Двадцать картинок по запросу, и все одинаковые</h2>
+ <p class="lead">Pinterest и галереи показывают результат чужого решения без задачи, автора и контекста. Поэтому поиск затягивается на вечер, а работа получается похожей на референс.</p>
+ <div class="quotes">
+  <figure><blockquote>«Иногда прям видно, что это вот абсолютно нежизнеспособный интерфейс, а чисто красота для Пинтереста»</blockquote><figcaption class="mono">Студентка, 2 курс</figcaption></figure>
+  <figure><blockquote>«Надо… по 3–5 референсов хотя бы найти на каждый блок… это бывает очень сложно иногда»</blockquote><figcaption class="mono">Студент, учебный лендинг</figcaption></figure>
+  <figure><blockquote>«Теряешь смысл своей задачи, зачем ты пришла, и это получается какой-то долгий поиск непонятно чего»</blockquote><figcaption class="mono">Студентка, учебный лендинг</figcaption></figure>
+ </div>
+ <p class="src mono">Из проблемных интервью со студентами-дизайнерами, ноябрь 2026</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <p class="mono lab">Как это работает</p>
+ <h2>Три шага от задачи к своему решению</h2>
+ <div class="how">
+  <div><div class="num">01</div><h3>Задача</h3><p>Пишешь, что делаешь: первый экран лендинга, афишу к событию, обложку. Тренажёр начинает с задачи, а не с картинки.</p></div>
+  <div><div class="num">02</div><h3>Подборка</h3><p>Получаешь 3–5 референсов под эту задачу, с автором и источником. Без рекламы и бесконечной ленты.</p></div>
+  <div><div class="num">03</div><h3>Разбор</h3><p>Проходишь каждый референс через три слоя и записываешь принцип, который забираешь в свой проект.</p></div>
+ </div>
+</div></section>
+
+<section id="example"><div class="wrap">
+ <p class="mono lab">Пример разбора</p>
+ <h2>Один плакат, три слоя</h2>
+ <div class="ex">
+  <div class="card"><div class="img"><svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Учебный плакат: оранжевый круг и надпись Звук">
+<rect width="300" height="420" fill="#F2EFE8"/>
+<circle cx="188" cy="168" r="112" fill="#E2552D"/>
+<line x1="24" y1="300" x2="276" y2="300" stroke="#232723" stroke-width="1.2"/>
+<text x="22" y="356" font-family="Roboto Condensed" font-weight="800" font-size="62" fill="#232723" letter-spacing="1">ЗВУК</text>
+<text x="24" y="384" font-family="Roboto Mono" font-weight="500" font-size="11" fill="#232723" letter-spacing="1.4">06.12 · 19:00 · ДОМ КУЛЬТУРЫ</text>
+<text x="24" y="40" font-family="Roboto Mono" font-weight="500" font-size="10" fill="#232723" letter-spacing="1.4">КОНЦЕРТ ЭЛЕКТРОННОЙ МУЗЫКИ</text>
+<line x1="24" y1="52" x2="96" y2="52" stroke="#232723" stroke-width="1.2"/>
+</svg></div><p class="cap mono" style="grid-column:1">Учебный плакат · пример для разбора</p></div>
+  <div class="book">
+   <div><p class="mono">Факт</p><div><p>Что физически есть на картинке: один круг на треть листа, две краски, узкий гротеск по левому краю, много воздуха.</p></div></div>
+   <div><p class="mono">Интерпретация</p><div><p>Откуда это и какую задачу решало: приём швейцарского плаката 1950–60-х. Геометрия вместо иллюстрации, чтобы афишу читали издалека.</p><p class="note">Как сноска в книге: путь от картинки к первоисточнику.</p></div></div>
+   <div><p class="mono">Оценка</p><div><p>Какой принцип я забираю: одна крупная фигура держит композицию, текст подчиняется сетке. Форму для афиши придумываю свою.</p><p class="note">Как заметка на полях: что это значит для моего проекта.</p></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="benefits"><div class="wrap">
+ <p class="mono lab">Что получаешь</p>
+ <h2>Меньше поиска, больше своего</h2>
+ <div class="ben">
+  <div><span class="mono" style="color:var(--dg)">01</span><h3>Референс под задачу</h3><p>Подборка под конкретный блок или носитель вместо ленты по общему запросу.</p></div>
+  <div><span class="mono" style="color:var(--dg)">02</span><h3>Понимание, что работает</h3><p>Видно, какой приём делает картинку сильной и откуда он взялся.</p></div>
+  <div><span class="mono" style="color:var(--dg)">03</span><h3>Аргументы на просмотре</h3><p>На вопрос «почему так?» отвечаешь разбором, а не «мне так приятнее».</p></div>
+  <div><span class="mono" style="color:var(--dg)">04</span><h3>Своё, а не копия</h3><p>Из референса берёшь принцип, а форму придумываешь свою.</p></div>
+ </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+ <p class="mono lab">Чем отличается</p>
+ <h2>Все помогают хранить. Мы учим разбирать</h2>
+ <table>
+  <thead><tr><th></th><th class="c">Pinterest</th><th class="c">ChatGPT</th><th class="c us">Упорядоченный хаос</th></tr></thead>
+  <tbody>
+   <tr><td>Ищет по задаче, а не по картинке</td><td class="n">—</td><td class="p">отчасти</td><td class="y us">+</td></tr>
+   <tr><td>Показывает автора и контекст</td><td class="n">—</td><td class="p">надо проверять</td><td class="y us">+</td></tr>
+   <tr><td>Объясняет, почему решение работает</td><td class="n">—</td><td class="p">готовым ответом</td><td class="y us">+</td></tr>
+   <tr><td>Учит разбирать самому</td><td class="n">—</td><td class="n">—</td><td class="y us">+</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section id="who"><div class="wrap">
+ <p class="mono lab">Для кого</p>
+ <h2>Для тех, кто делает учебный проект прямо сейчас</h2>
+ <div class="who">
+  <div><span class="tag">Главные пользователи</span><h3>Студенты-дизайнеры 1–3 курса</h3><ul><li>Учебные сайты, лендинги, афиши и айдентика</li><li>Референсы ищут в Pinterest и тонут в одинаковой выдаче</li><li>Скоро просмотр, и решения нужно объяснить</li></ul></div>
+  <div><span class="tag off">Тоже подойдёт</span><h3>Джуниоры</h3><ul><li>Арт-директор спрашивает «почему так?»</li><li>Нужен разбор, который можно показать клиенту</li></ul></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <p class="mono lab">Вопросы</p>
+ <h2>Что обычно спрашивают</h2>
+ <div class="faq">
+  <details open><summary>У меня есть Pinterest. Зачем ещё что-то?</summary><p>Pinterest помогает набрать картинки. Тренажёр нужен на следующем шаге: выбрать референс под задачу и понять, что из него брать.</p></details>
+  <details><summary>Разбирать каждую картинку долго</summary><p>Разбор занимает три коротких строки. Один разобранный референс полезнее двадцати сохранённых.</p></details>
+  <details><summary>ChatGPT тоже объяснит</summary><p>Он даст готовый ответ, и источник придётся перепроверять. Тренажёр учит разбирать самому, а на просмотре спрашивают именно тебя.</p></details>
+  <details><summary>Это не то же копирование?</summary><p>Наоборот. Из референса забираешь принцип, а форму придумываешь свою.</p></details>
+  <details><summary>Под мою тему референсов нет</summary><p>Ищем в соседних областях: плакаты, упаковка, книги, интерфейсы. Иногда лучший референс лежит вне ленты.</p></details>
+  <details><summary>Сколько стоит?</summary><p>Сейчас идёт тест, участие бесплатное.</p></details>
+ </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+ <p class="mono lab">О проекте</p>
+ <h2>Метод уже проверяли на студентах</h2>
+ <div class="about">
+  <a href="https://dzen.ru/uporyadochennychaos"><span class="tag off">Дзен</span><h3>Канал с разборами</h3><p>Разборы визуала из кино, моды и брендов по тем же трём слоям.</p><p class="go mono">dzen.ru/uporyadochennychaos →</p></a>
+  <a href="https://mechetinaliza2004-lang.github.io/pochemu-vse-odinakovo"><span class="tag off">Лонгрид</span><h3>«Почему всё выглядит одинаково»</h3><p>История одного поиска: от одинаковых сайтов к способу смотреть на референсы.</p><p class="go mono">Читать лонгрид →</p></a>
+  <a href="#problem"><span class="tag off">Исследование</span><h3>Интервью со студентами</h3><p>Проблемные интервью показали главное: трудно найти референс под конкретную задачу.</p><p class="go mono">К цитатам →</p></a>
+ </div>
+</div></section>
+
+<section class="final" id="signup"><div class="wrap">
+ <p class="mono lab">Тест тренажёра</p>
+ <h2>Первый разбор под твою задачу</h2>
+ <form class="form" id="signupForm">
+  <label><span class="mono">Telegram или почта</span><input type="text" placeholder="@username"></label>
+  <label><span class="mono">Над чем работаешь</span><select><option>Сайт или лендинг</option><option>Афиша</option><option>Айдентика</option><option>Другое</option></select></label>
+  <button class="btn g" type="submit">Записаться на тест</button>
+ </form>
+ <p class="fine" id="fine">Напишем, когда откроем тест. Рассылок без спроса не будет.</p>
+</div></section>
+<footer><div class="wrap"><span class="mono">Упорядоченный хаос* · 2026</span><span class="mono">Не собирайте референсы. Разбирайте их.</span></div></footer>
+<script>
+{var v=(location.hash.match(/variant-([abc])/)||location.search.match(/v=([abc])/)||[])[1]||'b';document.body.className='v'+v;var f=document.getElementById('signupForm');f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('fine').textContent='Это макет для предпросмотра: заявки пока не отправляются.';});}
+</script>
+</body>
+</html>
