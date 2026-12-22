@@ -8,31 +8,51 @@
 <meta name="metrika-counter-id" content="115286522">
 <script>
 (() => {
-  const value = document.querySelector('meta[name="metrika-counter-id"]').content.trim();
-  const id = /^\d+$/.test(value) ? Number(value) : 0;
-  if (!Number.isSafeInteger(id) || id < 1 || location.protocol !== 'https:') return;
+  const id = Number(document.querySelector('meta[name="metrika-counter-id"]').content.trim());
+  const key = 'razbor.analytics-consent.v1';
+  let choice = null, active = false;
+  try { choice = localStorage.getItem(key); } catch {}
+  const disableKey = 'disableYaCounter' + id;
+  window[disableKey] = choice !== 'accepted';
 
-  window.ym = window.ym || function () {
-    (window.ym.a = window.ym.a || []).push(arguments);
-  };
-  window.ym.l = Date.now();
-
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
-  document.head.append(tag);
-  window.ym(id, 'init', {
-    clickmap: false,
-    trackLinks: true,
-    accurateTrackBounce: true,
-    webvisor: false
-  });
+  function enableAnalytics() {
+    if (active || !Number.isSafeInteger(id) || id < 1 || location.protocol !== 'https:') return;
+    active = true;
+    window[disableKey] = false;
+    window.ym = window.ym || function () {
+      (window.ym.a = window.ym.a || []).push(arguments);
+    };
+    window.ym.l = Date.now();
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
+    document.head.append(tag);
+    window.ym(id, 'init', {clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+  }
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('analytics-notice').hidden = false;
+    const banner = document.getElementById('cookie-banner');
+    const settings = document.getElementById('cookie-settings');
+    const accept = document.getElementById('cookie-accept');
+    const reject = document.getElementById('cookie-reject');
+    function choose(value) {
+      choice = value;
+      try { localStorage.setItem(key, value); } catch {}
+      banner.hidden = true;
+      if (value === 'accepted') enableAnalytics();
+      else {
+        window[disableKey] = true;
+        if (active) location.reload();
+      }
+    }
+    accept.addEventListener('click', () => choose('accepted'));
+    reject.addEventListener('click', () => choose('declined'));
+    settings.addEventListener('click', () => {banner.hidden = false; accept.focus();});
     document.getElementById('signup-form-link').addEventListener('click', () => {
-      window.ym(id, 'reachGoal', 'signup_click');
+      if (active && choice === 'accepted') window.ym(id,'reachGoal','signup_click');
     });
+    if (choice === 'accepted') enableAnalytics();
+    else if (choice !== 'declined') banner.hidden = false;
   });
 })();
 </script>
@@ -321,6 +341,25 @@ details p{max-width:min(48ch,calc(100% - 60px));margin-top:.65em;color:#364444}
 .project-socials a:hover span{text-decoration:underline;text-underline-offset:.2em}
 .project-socials svg{width:24px;height:24px;flex:none}
 #analytics-notice{font-size:var(--small);line-height:1.45;color:var(--accent);max-width:60ch}
+.cookie-banner{
+ position:fixed;z-index:100;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));
+ width:min(440px,calc(100vw - 44px));max-height:calc(100dvh - 44px);overflow:auto;
+ padding:22px;border-radius:26px;
+ background:linear-gradient(145deg,rgba(251,251,255,.92),rgba(217,222,248,.79) 62%,rgba(225,242,248,.86));
+ box-shadow:0 12px 42px #303f6528,0 0 0 1px #39496b36,inset 0 1px 1px #fff,inset 0 -2px 6px #ffffff90;
+ -webkit-backdrop-filter:blur(24px) saturate(135%);backdrop-filter:blur(24px) saturate(135%);
+ color:#162039;font-size:15px;line-height:1.42;letter-spacing:-.012em;
+}
+.cookie-banner h2{font:550 25px/1.1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.045em;margin-bottom:10px}
+.cookie-banner p+p{margin-top:8px}
+.cookie-banner a,#analytics-notice a{text-decoration:underline;text-underline-offset:3px}
+.cookie-actions{display:flex;gap:10px;margin-top:18px}
+.cookie-actions button{flex:1;min-width:0;padding:12px 8px;line-height:1.1;font:550 15px/1.1 'Helvetica Neue',Arial,sans-serif;color:var(--accent);white-space:normal;height:auto;width:auto}
+.cookie-actions button:hover{filter:saturate(135%);background-color:#ffffff60}
+.cookie-actions button:focus-visible,#cookie-settings:focus-visible{outline:2px solid #374466;outline-offset:3px}
+#cookie-settings{font:inherit;text-decoration:underline;text-underline-offset:3px;color:inherit}
+@media(max-width:520px){.cookie-banner{right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:calc(100vw - 24px);padding:17px;border-radius:22px;font-size:14px}.cookie-banner h2{font-size:22px}.cookie-actions{margin-top:12px}}
+@media print{.cookie-banner{display:none!important}}
 </style></head>
 <body>
 <div id="page-background" aria-hidden="true"></div>
@@ -417,7 +456,7 @@ details p{max-width:min(48ch,calc(100% - 60px));margin-top:.65em;color:#364444}
 <section class="signup wrap grid" id="signup">
  <button type="button" class="prop jewel charm" aria-label="Перевернуть. Перламутровая капля" aria-pressed="false"><span class="surface"><span class="gem"></span></span></button><button type="button" class="prop medal charm" aria-label="Перевернуть. Монета" aria-pressed="false"><span class="surface"><span class="gem"></span></span></button>
  <div class="signup-body"><p class="label">Запись на тест</p><h2>Первый <span class="display">разбор</span><br>по твоей задаче</h2>
- <p>Для заявки понадобится контакт. Описание проекта можно добавить по желанию.</p>
+ <p>Для заявки понадобится контакт. Описание проекта можно добавить по желанию. Данные в Яндекс Форме нужны для связи по поводу теста.</p>
  <div class="signup-action">
   <a id="signup-form-link" class="glass cta" target="_blank" rel="noopener" hidden>Открыть форму записи</a>
   <p id="signup-placeholder" class="status glass">Форма записи скоро появится.</p>
@@ -439,7 +478,7 @@ details p{max-width:min(48ch,calc(100% - 60px));margin-top:.65em;color:#364444}
    <span>Telegram</span>
   </a>
  </nav>
- <p id="analytics-notice" hidden>На сайте используется Яндекс Метрика. Она собирает данные о посещениях и переходах к форме записи.</p>
+ <p id="analytics-notice">Для аналитики посещений используются cookies Яндекс Метрики только с согласия посетителя. <button id="cookie-settings" type="button">Настройки cookies</button> · <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener">Политика конфиденциальности Яндекса</a></p>
 </footer>
 
 </div>
@@ -853,4 +892,13 @@ cards.forEach(c=>{
   document.getElementById('signup-placeholder').hidden = true;
 })();
 </script>
+<aside id="cookie-banner" class="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+ <h2 id="cookie-title">Cookies и аналитика</h2>
+ <p>С твоего согласия Яндекс Метрика использует cookies и обрабатывает данные о посещениях и действиях на сайте, чтобы мы могли улучшать проект.</p>
+ <p>Можно отказаться от аналитики без ограничений доступа к сайту. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener">Политика конфиденциальности Яндекса</a>.</p>
+ <div class="cookie-actions">
+  <button type="button" class="glass" id="cookie-reject">Отклонить</button>
+  <button type="button" class="glass cta" id="cookie-accept">Принять</button>
+ </div>
+</aside>
 </body></html>
